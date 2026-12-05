@@ -50,11 +50,11 @@ export class BootScene implements Scene {
       this.triggerBoot();
     };
 
-    window.addEventListener('pointerdown', handlePointer);
+    window.addEventListener('click', handlePointer);
     window.addEventListener('keydown', handleKey);
 
     this.cleanupListeners = () => {
-      window.removeEventListener('pointerdown', handlePointer);
+      window.removeEventListener('click', handlePointer);
       window.removeEventListener('keydown', handleKey);
     };
   }

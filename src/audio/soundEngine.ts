@@ -65,11 +65,14 @@ export class SoundEngine {
     this.stopBgm();
     this.primeBgm();
     this.fallbackStartMs = null;
-    this.media.currentTime = 0;
+    if (this.media.readyState > 0) {
+      this.media.currentTime = 0;
+    }
 
     try {
       await this.media.play();
-    } catch {
+    } catch (err) {
+      console.warn('Startup jingle playback failed, falling back to timer:', err);
       // Fallback to high-resolution timer if media playback is blocked/unavailable.
       this.fallbackStartMs = performance.now();
     }
@@ -78,7 +81,9 @@ export class SoundEngine {
   /** Stop and rewind the startup jingle. */
   stopStartupJingle(): void {
     this.media.pause();
-    this.media.currentTime = 0;
+    if (this.media.readyState > 0) {
+      this.media.currentTime = 0;
+    }
     this.fallbackStartMs = null;
   }
 
@@ -115,10 +120,13 @@ export class SoundEngine {
   async startBgm(): Promise<void> {
     this.bgmActive = true;
     this.bgm.muted = false;
-    this.bgm.currentTime = 0;
+    if (this.bgm.readyState > 0) {
+      this.bgm.currentTime = 0;
+    }
     try {
       await this.bgm.play();
-    } catch {
+    } catch (err) {
+      console.warn('Background music playback failed:', err);
       this.emitBgmState(false);
     }
   }
@@ -143,7 +151,9 @@ export class SoundEngine {
   stopBgm(): void {
     this.bgmActive = false;
     this.bgm.pause();
-    this.bgm.currentTime = 0;
+    if (this.bgm.readyState > 0) {
+      this.bgm.currentTime = 0;
+    }
   }
 
   /** Set background music volume in range [0, 1]. */
@@ -204,7 +214,9 @@ export class SoundEngine {
       .then(() => {
         if (!this.bgmActive) {
           this.bgm.pause();
-          this.bgm.currentTime = 0;
+          if (this.bgm.readyState > 0) {
+            this.bgm.currentTime = 0;
+          }
         }
         this.bgm.muted = false;
       })

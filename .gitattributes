@@ -1,2 +1,1 @@
-*.mp4 filter=lfs diff=lfs merge=lfs -text
-*.mp3 filter=lfs diff=lfs merge=lfs -text
+assets/15[[:space:]]PSP[[:space:]]Games[[:space:]]That[[:space:]]Still[[:space:]]Impress[[:space:]]Over[[:space:]]20[[:space:]]Years[[:space:]]Later.mp4 filter=lfs diff=lfs merge=lfs -text
